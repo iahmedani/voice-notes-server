@@ -1,0 +1,19 @@
+services:
+  whisper-server:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    container_name: voice-notes-server
+    ports:
+      - "5678:5678"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+    volumes:
+      - whisper-cache:/root/.cache
+    restart: unless-stopped
+
+volumes:
+  whisper-cache:
+    name: voice-notes-whisper-cache

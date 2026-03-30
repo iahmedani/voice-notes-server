@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+venv/
+*.wav
+.DS_Store
+native/vn-audio-capture/vn-audio-capture
